@@ -1,26 +1,396 @@
-@import "tailwindcss";
-
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ink-main: #2b1e14;
+  --ink-soft: #4a3726;
+  --paper-main: #eadbb8;
+  --paper-dark: #dcc9a1;
+  --gold-dull: #9a7c3a;
+  --rule: rgba(43, 30, 20, 0.45);
+  --rule-soft: rgba(43, 30, 20, 0.2);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html,
+body {
+  height: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--ink-main);
+  position: relative;
+
+  background-image:
+    radial-gradient(1200px 600px at 50% 10%, rgba(255,255,255,0.35), transparent 60%),
+    linear-gradient(180deg, var(--paper-main), var(--paper-dark)),
+    url("/textures/ink-noise.png"),
+    url("/textures/parchment.png");
+  background-size: cover, cover, 360px 360px, cover;
+  background-repeat: no-repeat, no-repeat, repeat, no-repeat;
+  background-blend-mode: normal, normal, multiply, normal;
+  background-attachment: fixed;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: url("/textures/ink-noise.png") repeat;
+  opacity: 0.32;
+  mix-blend-mode: multiply;
+  z-index: 0;
+}
+
+body > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* TEXT STYLES */
+
+h1, h2, h3, .leo-tabs, .leo-motto {
+  font-family: var(--font-display);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-size: 38px;
+}
+
+h2 {
+  font-size: 20px;
+}
+
+h3 {
+  font-size: 15px;
+}
+
+p, li, .body-text {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.leo-bio, .project-desc {
+  font-family: var(--font-manuscript);
+}
+
+.small {
+  font-size: 13px;
+}
+
+.ink {
+  text-shadow:
+    0.4px 0.6px 0 rgba(255,255,255,0.4),
+    -0.3px -0.3px 0 rgba(0,0,0,0.1);
+}
+
+/* DIVIDERS */
+
+.rule {
+  height: 2px;
+  background:
+    linear-gradient(90deg, transparent, var(--rule), transparent);
+  margin: 18px 0;
+}
+
+/* TAGS → now manuscript labels */
+
+.label {
+  font-family: var(--font-display);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  padding: 2px 6px;
+  border: 1px solid var(--rule-soft);
+  background: rgba(255,255,255,0.18);
+}
+
+/* LINKS */
+
+a {
+  color: var(--ink-soft);
+  text-decoration: none;
+  border-bottom: 1px dotted var(--rule-soft);
+}
+
+a:hover {
+  border-bottom-style: solid;
+}
+
+/* HEADER (LEONARDO-INSPIRED) */
+
+.leo-header {
+  position: relative;
+  min-height: 260px;
+  height: auto;
+  padding: 26px 32px 26px 320px;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.22), rgba(0,0,0,.06)),
+    url("/textures/parchment.png");
+  background-size: cover;
+  border: 3px double rgba(43,30,20,.55);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.leo-header::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 290px;
+  background-image: url("/portraits/renaissance-me.png");
+  background-size: cover;
+  background-position: center;
+  filter:
+    sepia(.38)
+    contrast(1.08)
+    saturate(.85);
+  mask-image: linear-gradient(
+    to right,
+    black 0%,
+    black 72%,
+    transparent 100%
+  );
+  opacity: .95;
+}
+
+.leo-header::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(500px 300px at 30% 50%, rgba(255,255,255,.15), transparent 70%),
+    url("/textures/ink-noise.png");
+  mix-blend-mode: multiply;
+  opacity: .4;
+  pointer-events: none;
+}
+
+.leo-content {
+  position: relative;
+  z-index: 2;
+}
+
+.leo-name {
+  font-family: var(--font-cinzel);
+  font-size: 36px;
+  letter-spacing: .12em;
+  margin: 0 0 2px;
+}
+
+.leo-handle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  opacity: .8;
+}
+
+.leo-follow {
+  margin-left: 8px;
+  padding: 5px 12px;
+  font-family: var(--font-cinzel);
+  font-size: 11px;
+  letter-spacing: .1em;
+  border: 2px double rgba(43,30,20,.5);
+  background: rgba(255,255,255,.2);
+  cursor: pointer;
+}
+
+.leo-bio {
+  font-family: var(--font-fell);
+  font-size: 16px;
+  max-width: 620px;
+  margin: 10px 0 12px;
+  line-height: 1.75;
+}
+
+.leo-meta {
+  display: flex;
+  gap: 16px;
+  font-size: 13px;
+  opacity: .8;
+}
+
+.leo-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.leo-motto {
+  margin-top: 12px;
+  display: inline-block;
+  padding: 7px 16px;
+  border: 2px double rgba(43,30,20,.45);
+  font-family: var(--font-cinzel);
+  font-size: 13px;
+  letter-spacing: .14em;
+  background: rgba(255,255,255,.18);
+}
+
+.leo-tabs {
+  display: flex;
+  gap: 20px;
+  padding: 14px 22px;
+  border-bottom: 1px solid rgba(43,30,20,.3);
+  font-family: var(--font-display);
+  font-size: 13px;
+  letter-spacing: .1em;
+}
+
+.leo-tab {
+  opacity: .7;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 4px 0;
+  color: inherit;
+}
+
+.leo-tab.active {
+  opacity: 1;
+  border-bottom: 2px solid rgba(43,30,20,.6);
+}
+
+.vintage-icon {
+  width: 14px;
+  height: 14px;
+  opacity: .9;
+  filter:
+    drop-shadow(0.35px 0.45px 0 rgba(255,255,255,.35))
+    blur(.12px);
+}
+
+.vintage-icon svg {
+  stroke: rgba(43,30,20,.88);
+}
+
+.layout-main {
+  width: 100%;
+}
+
+.layout-side {
+  transition: border-color 0.2s ease;
+}
+
+.repo-list {
+  width: 100%;
+}
+
+@media (max-width: 768px) {
+  .leo-header {
+    height: auto;
+    min-height: 220px;
+    padding: 170px 18px 24px;
+  }
+
+  .leo-header::before {
+    width: 100%;
+    height: 180px;
+    mask-image: linear-gradient(
+      to bottom,
+      black 0%,
+      black 70%,
+      transparent 100%
+    );
+  }
+
+  .leo-name {
+    font-size: 28px;
+  }
+
+  .leo-meta {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .leo-header {
+    padding: 24px 18px 24px 240px;
+    min-height: 240px;
+  }
+}
+
+@media (max-width: 880px) {
+  .leo-header {
+    padding: 190px 16px 20px;
+  }
+
+  .leo-header::before {
+    width: 100%;
+    height: 190px;
+    mask-image: linear-gradient(
+      to bottom,
+      black 0%,
+      black 70%,
+      transparent 100%
+    );
+  }
+
+  .leo-bio {
+    max-width: 100%;
+  }
+
+  .leo-meta {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .leo-tabs {
+    flex-wrap: wrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    row-gap: 6px;
+  }
+
+  .layout-main {
+    gap: 16px;
+  }
+
+  .layout-side {
+    border-left: none !important;
+    padding-left: 0 !important;
+    border-top: 1px solid var(--rule-soft);
+    padding-top: 14px;
+  }
+
+  .repo-list {
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  }
+}
+
+@media (max-width: 540px) {
+  .leo-tabs {
+    gap: 12px;
+    padding: 12px 10px;
+  }
+
+  h1 {
+    font-size: clamp(28px, 6vw, 34px);
+  }
+
+  h2 {
+    font-size: clamp(17px, 4.8vw, 20px);
+  }
+
+  h3 {
+    font-size: clamp(14px, 4.2vw, 16px);
+  }
+
+  .leo-header {
+    padding: 180px 12px 18px;
+    border-width: 2px;
+  }
+
+  .leo-motto {
+    width: 100%;
+    text-align: center;
+  }
 }
